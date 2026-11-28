@@ -57,7 +57,7 @@ run: r
 s:
 	@test -n "$(NAME)" || { echo "Usage: make s <name> (e.g. make s me)"; exit 1; }
 	@test -n "$(DIR)" || { echo "Error: '$(NAME)' not found under $(NAME)/ or 0*-*/$(NAME)/"; exit 1; }
-	style50 $(SRC)
+	style50 $(wildcard $(DIR)/*.c)
 
 style: s
 
