@@ -1,0 +1,16 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Debug current C file",
+      "type": "lldb",
+      "request": "launch",
+      "program": "${fileDirname}/${fileBasenameNoExtension}",
+      "args": [], // 需要传参时修改
+      "cwd": "${fileDirname}",
+      "terminal": "integrated",
+      "internalConsoleOptions": "neverOpen",
+      "preLaunchTask": "build current"
+    }
+  ]
+}
