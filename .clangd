@@ -5,3 +5,9 @@ CompileFlags:
     - -Wall
     - -Wextra
     - -Wshadow
+---
+If:
+  PathMatch: .*\.h
+CompileFlags:
+  Add:
+    - -xc-header
