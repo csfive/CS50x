@@ -1,0 +1,11 @@
+sort1 uses: bubble sort
+
+How do you know?: It runs very fast on sorted50000.txt (0.025s, Omega(n) best case) but much slower on random50000.txt (4.424s) and reversed50000.txt (3.038s, O(n^2) worst case).
+
+sort2 uses: merge sort
+
+How do you know?: It runs consistently fast across sorted50000.txt (0.060s), random50000.txt (0.028s), and reversed50000.txt (0.025s), matching Theta(n log n).
+
+sort3 uses: selection sort
+
+How do you know?: It takes almost the same slow time on sorted50000.txt (1.255s), random50000.txt (1.318s), and reversed50000.txt (1.340s), matching Theta(n^2).
