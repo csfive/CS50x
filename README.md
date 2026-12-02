@@ -39,6 +39,6 @@ make clean                # 清理所有 .c 对应的编译产物与 .dSYM
 ## 资源
 
 - [课程主页](https://cs50.harvard.edu/x/) · [官方 GitHub](https://github.com/cs50)
-- [CS50 Manual](https://manual.cs50.io/) · [C 风格指南](https://cs50.harvard.edu/x/style)
+- [CS50 Manual](https://manual.cs50.io/) · [CS50 Docs](https://cs50.readthedocs.io/)
 
 课程材料由 David J. Malan 讲授，遵循 [CC BY-NC-SA 4.0](https://cs50.harvard.edu/x/license/)，本仓库仅含个人作业代码。

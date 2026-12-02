@@ -39,6 +39,6 @@ make clean                # Remove compiled binaries and .dSYM bundles for all .
 ## Resources
 
 - [Course Home](https://cs50.harvard.edu/x/) · [Official GitHub](https://github.com/cs50)
-- [CS50 Manual](https://manual.cs50.io/) · [C Style Guide](https://cs50.harvard.edu/x/style)
+- [CS50 Manual](https://manual.cs50.io/) · [CS50 Docs](https://cs50.readthedocs.io/)
 
 Course materials by David J. Malan ([CC BY-NC-SA 4.0](https://cs50.harvard.edu/x/license/)). This repository contains personal solutions only.
