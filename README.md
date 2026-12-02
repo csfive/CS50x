@@ -1,6 +1,6 @@
 # Harvard CS50x
 
-<sub>中文 · <a href="./README.en.md">English</a></sub>
+中文 · [English](./README.en.md)
 
 哈佛 [CS50x](https://cs50.harvard.edu/x/) 个人作业代码，less / more 题目全刷，配套笔记见 [CS Five](https://csfive.netlify.app/cs50x/)。
 
