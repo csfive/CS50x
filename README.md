@@ -1,4 +1,6 @@
-# Harvard CS50x <a href="./README.en.md"><img align="right" alt="English" src="https://img.shields.io/badge/%E4%B8%AD%E6%96%87-English-0969da?style=flat&labelColor=30363d" /></a>
+# Harvard CS50x
+
+<sub>中文 · <a href="./README.en.md">English</a></sub>
 
 哈佛 [CS50x](https://cs50.harvard.edu/x/) 个人作业代码，less / more 题目全刷，配套笔记见 [CS Five](https://csfive.netlify.app/cs50x/)。
 
