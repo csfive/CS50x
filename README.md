@@ -2,7 +2,7 @@
 
 中文 · [English](./README.en.md)
 
-从零开始学习哈佛 [CS50x](https://cs50.harvard.edu/x/)，系统补齐计算思维、C 与内存管理、数据结构、Python、SQL 与 Web 基础。学习笔记整理在 [CS Five](https://csfive.netlify.app/)（[csfive/home](https://github.com/csfive/home)），代码按周按需新建；之前的 2022 年学习记录归档在 [`2022`](https://github.com/csfive/CS50x/tree/2022) 分支。
+哈佛 [CS50x](https://cs50.harvard.edu/x/)（2026）个人作业代码，less / more 题目全刷，配套笔记见 [CS Five](https://csfive.netlify.app/cs50x/)。2022 年的旧记录归档在 [`2022`](https://github.com/csfive/CS50x/tree/2022) 分支。
 
 ## 进度
 
@@ -21,7 +21,7 @@
 | 10 | [The End](https://cs50.harvard.edu/x/weeks/10/) | — | — | ⬜ |
 | ✦ | [Final Project](https://cs50.harvard.edu/x/project/) | — | — | ⬜ |
 
-## 编译与检查
+## 本地运行
 
 macOS 本地通过根目录 [`Makefile`](./Makefile) 链接 Homebrew `libcs50` 并封装运行、自检与提交，直接运行 `make` 查看帮助：
 
@@ -36,6 +36,7 @@ make clean                # 清理所有 .c 对应的编译产物与 .dSYM
 
 ## 资源
 
-- [课程主页](https://cs50.harvard.edu/x/) · [CS50 Manual](https://manual.cs50.io/) · [C 风格指南](https://cs50.harvard.edu/x/style) · [旧版归档 (2022)](https://github.com/csfive/CS50x/tree/2022)
+- [课程主页](https://cs50.harvard.edu/x/) · [官方 GitHub](https://github.com/cs50)
+- [CS50 Manual](https://manual.cs50.io/) · [C 风格指南](https://cs50.harvard.edu/x/style)
 
-课程材料由 David J. Malan 讲授，遵循 [CC BY-NC-SA 4.0](https://cs50.harvard.edu/x/license/)；本仓库仅作个人自学记录。
+课程材料由 David J. Malan 讲授，遵循 [CC BY-NC-SA 4.0](https://cs50.harvard.edu/x/license/)，本仓库仅含个人作业代码。

@@ -2,7 +2,7 @@
 
 [中文](./README.md) · English
 
-Learning Harvard [CS50x](https://cs50.harvard.edu/x/) from scratch to internalize computational thinking, C and memory management, data structures, Python, SQL, and web fundamentals. Study notes live at [CS Five](https://csfive.netlify.app/) ([csfive/home](https://github.com/csfive/home)), and week directories are created as each module starts. The previous 2022 attempt is archived on the [`2022`](https://github.com/csfive/CS50x/tree/2022) branch.
+Personal solutions for Harvard [CS50x](https://cs50.harvard.edu/x/) (2026), covering both less and more comfortable tracks. Notes live at [CS Five](https://csfive.netlify.app/cs50x/), and my 2022 attempt is archived on the [`2022`](https://github.com/csfive/CS50x/tree/2022) branch.
 
 ## Progress
 
@@ -21,7 +21,7 @@ Learning Harvard [CS50x](https://cs50.harvard.edu/x/) from scratch to internaliz
 | 10 | [The End](https://cs50.harvard.edu/x/weeks/10/) | — | — | ⬜ |
 | ✦ | [Final Project](https://cs50.harvard.edu/x/project/) | — | — | ⬜ |
 
-## Build & Check
+## Usage
 
 Local builds, runs, `style50` / `check50` checks, and submissions on macOS are handled by the root [`Makefile`](./Makefile) (linking Homebrew `libcs50`). Run `make` for help:
 
@@ -36,6 +36,7 @@ make clean                # Remove compiled binaries and .dSYM bundles for all .
 
 ## Resources
 
-- [Course Home](https://cs50.harvard.edu/x/) · [CS50 Manual](https://manual.cs50.io/) · [C Style Guide](https://cs50.harvard.edu/x/style) · [Archived 2022 Branch](https://github.com/csfive/CS50x/tree/2022)
+- [Course Home](https://cs50.harvard.edu/x/) · [Official GitHub](https://github.com/cs50)
+- [CS50 Manual](https://manual.cs50.io/) · [C Style Guide](https://cs50.harvard.edu/x/style)
 
-Course materials taught by David J. Malan ([CC BY-NC-SA 4.0](https://cs50.harvard.edu/x/license/)). This repository contains personal study code only.
+Course materials by David J. Malan ([CC BY-NC-SA 4.0](https://cs50.harvard.edu/x/license/)). This repository contains personal solutions only.
