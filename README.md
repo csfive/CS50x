@@ -1,8 +1,8 @@
-<p align="right">中文 · <a href="./README.en.md">English</a></p>
+# Harvard CS50x <a href="./README.en.md"><img align="right" alt="English" src="https://img.shields.io/badge/%E4%B8%AD%E6%96%87-English-0969da?style=flat&labelColor=30363d" /></a>
 
-# Harvard CS50x
+哈佛 [CS50x](https://cs50.harvard.edu/x/) 个人作业代码，less / more 题目全刷，配套笔记见 [CS Five](https://csfive.netlify.app/cs50x/)。
 
-哈佛 [CS50x](https://cs50.harvard.edu/x/)（2026）个人作业代码，less / more 题目全刷，配套笔记见 [CS Five](https://csfive.netlify.app/cs50x/)。2022 年的旧记录归档在 [`2022`](https://github.com/csfive/CS50x/tree/2022) 分支。
+2022 年的旧记录归档在 [`2022`](https://github.com/csfive/CS50x/tree/2022) 分支。
 
 ## 进度
 

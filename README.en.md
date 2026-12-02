@@ -1,8 +1,8 @@
-<p align="right"><a href="./README.md">中文</a> · English</p>
+# Harvard CS50x <a href="./README.md"><img align="right" alt="中文" src="https://img.shields.io/badge/English-%E4%B8%AD%E6%96%87-0969da?style=flat&labelColor=30363d" /></a>
 
-# Harvard CS50x
+Personal solutions for Harvard [CS50x](https://cs50.harvard.edu/x/), covering both less and more comfortable tracks. Notes live at [CS Five](https://csfive.netlify.app/cs50x/).
 
-Personal solutions for Harvard [CS50x](https://cs50.harvard.edu/x/) (2026), covering both less and more comfortable tracks. Notes live at [CS Five](https://csfive.netlify.app/cs50x/), and my 2022 attempt is archived on the [`2022`](https://github.com/csfive/CS50x/tree/2022) branch.
+My 2022 attempt is archived on the [`2022`](https://github.com/csfive/CS50x/tree/2022) branch.
 
 ## Progress
 
