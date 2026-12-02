@@ -1,6 +1,6 @@
 # Harvard CS50x
 
-<sub><a href="./README.md">中文</a> · English</sub>
+[中文](./README.md) · English
 
 Personal solutions for Harvard [CS50x](https://cs50.harvard.edu/x/), covering both less and more comfortable tracks. Notes live at [CS Five](https://csfive.netlify.app/cs50x/).
 
