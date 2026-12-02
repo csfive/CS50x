@@ -1,6 +1,6 @@
-# Harvard CS50x
+<p align="right"><a href="./README.md">中文</a> · English</p>
 
-[中文](./README.md) · English
+# Harvard CS50x
 
 Personal solutions for Harvard [CS50x](https://cs50.harvard.edu/x/) (2026), covering both less and more comfortable tracks. Notes live at [CS Five](https://csfive.netlify.app/cs50x/), and my 2022 attempt is archived on the [`2022`](https://github.com/csfive/CS50x/tree/2022) branch.
 
