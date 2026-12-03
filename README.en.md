@@ -31,7 +31,8 @@ Local builds, runs, `style50` / `check50` checks, and submissions on macOS are h
 make r <name> [args...]   # Compile and run (e.g. make r caesar 13; use ARGS="-1" for flags)
 make s <name>             # Run style50 style check
 make c <name>             # Run check50 offline (-less/-more mapped automatically)
-make c <name> UPDATE=1    # Refresh check50 checks online before testing
+make c <name> UPDATE=1    # Refresh checks online and run locally
+make c <name> REMOTE=1    # Run remotely on CS50 (needed for valgrind)
 make sub <name>           # Submit to CS50 (submit50)
 make clean                # Remove compiled binaries and .dSYM bundles for all .c files
 ```

@@ -31,7 +31,8 @@ macOS 本地通过根目录 [`Makefile`](./Makefile) 链接 Homebrew `libcs50` �
 make r <name> [args...]   # 编译并运行（例：make r caesar 13；特殊参数用 ARGS="-1"）
 make s <name>             # 运行 style50 风格检查
 make c <name>             # 离线运行 check50（-less/-more 自动映射）
-make c <name> UPDATE=1    # 联网刷新 check50 用例库后再测
+make c <name> UPDATE=1    # 联网刷新用例库后运行
+make c <name> REMOTE=1    # 上传云端运行（需要 valgrind 时使用）
 make sub <name>           # 提交到 CS50（submit50）
 make clean                # 清理所有 .c 对应的编译产物与 .dSYM
 ```
