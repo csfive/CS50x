@@ -1,0 +1,8 @@
+HTML Tags Used (10+):
+header, nav, main, section, article, footer, h1, p, a, ul, li, table, form, button
+
+CSS Properties Used (5+):
+background-color, color, font-family, line-height, border-bottom, letter-spacing, transition
+
+Description:
+Bootstrap provides the responsive grid, navbar collapse, and table scaffolding across all four monochrome pages. JavaScript handles persistent light/dark theme switching, the live index clock, table category filtering, live note search, and client-side contact form feedback.

@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+
+<html lang="en">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+        <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+        <link href="styles.css" rel="stylesheet">
+        <script defer src="app.js"></script>
+        <title>CS Five — Index</title>
+    </head>
+    <body>
+        <header>
+            <nav class="navbar navbar-expand-md border-bottom site-nav">
+                <div class="container">
+                    <a class="navbar-brand brand-mark" href="index.html">CS FIVE / 2026</a>
+                    <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-controls="mainNav" aria-expanded="false" aria-label="Toggle navigation">
+                        <span class="navbar-toggler-icon"></span>
+                    </button>
+                    <div class="collapse navbar-collapse" id="mainNav">
+                        <ul class="navbar-nav ms-auto me-3 mb-2 mb-md-0 gap-md-4">
+                            <li class="nav-item"><a class="nav-link active" aria-current="page" href="index.html">01 Index</a></li>
+                            <li class="nav-item"><a class="nav-link" href="projects.html">02 Work</a></li>
+                            <li class="nav-item"><a class="nav-link" href="notes.html">03 Notes</a></li>
+                            <li class="nav-item"><a class="nav-link" href="contact.html">04 Contact</a></li>
+                        </ul>
+                        <button id="themeToggle" type="button" class="theme-btn">DARK</button>
+                    </div>
+                </div>
+            </nav>
+        </header>
+
+        <main class="container">
+            <section class="hero-band">
+                <p class="hero-kicker mb-3">00 / CS50X NOTEBOOK &amp; ARCHIVE</p>
+                <h1 class="hero-title mb-4">
+                    Frontend engineer<br>
+                    <span class="serif-italic">revisiting CS fundamentals.</span>
+                </h1>
+                <p class="hero-lead mb-4">
+                    A minimal record of low-level problem solving across C memory models, Python tooling, and relational SQL.
+                </p>
+                <div class="d-flex flex-wrap gap-2">
+                    <a class="btn-mono-solid" href="projects.html">02 VIEW WORK &rarr;</a>
+                    <a class="btn-mono-outline" href="notes.html">03 READ NOTES</a>
+                </div>
+            </section>
+
+            <section class="py-5">
+                <div class="row g-0 swiss-grid">
+                    <div class="col-12 col-md-4 swiss-cell">
+                        <span class="cell-index mb-4">01 / TELEMETRY</span>
+                        <div>
+                            <div id="liveClock" class="mono fs-4 fw-medium mb-1">00:00:00</div>
+                            <p class="small mb-0" style="color: var(--muted);">WEEK 08 · HTML / CSS / JS</p>
+                        </div>
+                    </div>
+
+                    <div class="col-12 col-md-8 swiss-cell">
+                        <span class="cell-index mb-4">02 / TOOLCHAIN &amp; LANGUAGES</span>
+                        <div class="tag-list">
+                            <span class="tag-chip">C23 + CLANG</span>
+                            <span class="tag-chip">ASAN / VALGRIND</span>
+                            <span class="tag-chip">PYTHON 3.15</span>
+                            <span class="tag-chip">UV + RUFF</span>
+                            <span class="tag-chip">SQLITE 3</span>
+                            <span class="tag-chip">BOOTSTRAP 5</span>
+                        </div>
+                    </div>
+
+                    <div class="col-12 col-md-4 swiss-cell swiss-cell-interactive">
+                        <span class="cell-index mb-3">03 / WORK</span>
+                        <div>
+                            <h2 class="h5 fw-semibold mb-2">Problem Sets 1–7</h2>
+                            <p class="small mb-3" style="color: var(--muted);">Tideman, Speller, DNA, Fiftyville, and IMDb queries.</p>
+                            <a class="stretched-link cell-arrow" href="projects.html">OPEN ARCHIVE &rarr;</a>
+                        </div>
+                    </div>
+
+                    <div class="col-12 col-md-4 swiss-cell swiss-cell-interactive">
+                        <span class="cell-index mb-3">04 / NOTES</span>
+                        <div>
+                            <h2 class="h5 fw-semibold mb-2">Evergreen Field Notes</h2>
+                            <p class="small mb-3" style="color: var(--muted);">Concise mental models on recursion, pointers, and SQL tuning.</p>
+                            <a class="stretched-link cell-arrow" href="notes.html">READ NOTES &rarr;</a>
+                        </div>
+                    </div>
+
+                    <div class="col-12 col-md-4 swiss-cell swiss-cell-interactive">
+                        <span class="cell-index mb-3">05 / CONTACT</span>
+                        <div>
+                            <h2 class="h5 fw-semibold mb-2">Direct Message</h2>
+                            <p class="small mb-3" style="color: var(--muted);">Compare setups, Makefile shortcuts, or frontend craft.</p>
+                            <a class="stretched-link cell-arrow" href="contact.html">SAY HELLO &rarr;</a>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <footer class="site-footer border-top py-4">
+            <div class="container d-flex justify-content-between flex-wrap gap-2">
+                <span>CS50X // WEEK 08</span>
+                <span>
+                    <a href="index.html">INDEX</a> /
+                    <a href="projects.html">WORK</a> /
+                    <a href="notes.html">NOTES</a> /
+                    <a href="contact.html">CONTACT</a>
+                </span>
+            </div>
+        </footer>
+    </body>
+</html>
