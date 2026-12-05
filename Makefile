@@ -28,6 +28,7 @@ C_SRCS     := $(wildcard $(DIR)/*.c)
 PY_SRCS    := $(wildcard $(DIR)/*.py)
 SQL_SRCS   := $(wildcard $(DIR)/*.sql)
 DB_FILE    := $(firstword $(wildcard $(DIR)/*.db))
+WEB_ENTRY  := $(wildcard $(DIR)/index.html)
 SRC        := $(firstword $(C_SRCS) $(PY_SRCS))
 BIN        := $(basename $(SRC))
 BASE_NAME  := $(notdir $(patsubst %/,%,$(or $(DIR),$(NAME))))
@@ -55,21 +56,22 @@ b:
 	@if [ -f "$(DIR)/Makefile" ]; then $(MAKE) -C "$(DIR)"; \
 	elif [ -n "$(C_SRCS)" ]; then $(CC) $(CFLAGS) $(firstword $(C_SRCS)) -o $(BIN) $(LDLIBS); \
 	elif [ -n "$(PY_SRCS)" ]; then python3 -c "import ast, sys; [ast.parse(open(f).read(), f) for f in sys.argv[1:]]" $(PY_SRCS); \
-	elif [ -n "$(DB_FILE)$(SQL_SRCS)" ]; then true; \
-	else echo "Error: no .c, .py, or .sql source found in $(DIR)"; exit 1; fi
+	elif [ -n "$(DB_FILE)$(SQL_SRCS)$(WEB_ENTRY)" ]; then true; \
+	else echo "Error: no .c, .py, .sql, or index.html found in $(DIR)"; exit 1; fi
 
 build: b
 
 r: b
 	@if [ -n "$(C_SRCS)" ]; then ./$(BIN)$(if $(RUN_ARGS), $(RUN_ARGS))$(if $(ARGS), $(ARGS)); \
 	elif [ -n "$(PY_SRCS)" ]; then cd $(DIR) && python3 $(notdir $(firstword $(PY_SRCS)))$(if $(RUN_ARGS), $(RUN_ARGS))$(if $(ARGS), $(ARGS)); \
-	else cd $(DIR) && if [ -n "$(strip $(RUN_ARGS) $(ARGS))" ]; then \
+	elif [ -n "$(DB_FILE)$(SQL_SRCS)" ]; then cd $(DIR) && if [ -n "$(strip $(RUN_ARGS) $(ARGS))" ]; then \
 		f="$(firstword $(RUN_ARGS) $(ARGS))"; \
 		[ -f "$$f" ] || f="$${f%.sql}.sql"; \
 		sqlite3 -box $(notdir $(DB_FILE)) < "$$f"; \
 	else \
 		sqlite3 -box $(notdir $(DB_FILE)); \
-	fi; fi
+	fi; \
+	else echo "Serving $(DIR) at http://127.0.0.1:$(or $(firstword $(RUN_ARGS) $(ARGS)),8000)"; cd $(DIR) && python3 -m http.server -b 127.0.0.1 $(or $(firstword $(RUN_ARGS) $(ARGS)),8000); fi
 
 run: r
 
