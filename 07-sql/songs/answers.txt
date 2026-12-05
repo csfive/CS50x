@@ -1,0 +1,3 @@
+Based on songs.db, the listener's top 100 songs have high average danceability (0.7165) and energy (0.6591), paired with a moderate-to-low average valence (0.4844). Their Audio Aura would likely be energetic and upbeat in rhythm, yet moody or bittersweet in emotional tone.
+
+Taking a simple unweighted mean across all 100 tracks may misrepresent the listener because it treats the #1 most-played song identically to #100 and ignores track duration, while also allowing opposing extremes (happy upbeat tracks and sad intense tracks) to cancel out toward a misleading neutral valence. Weighting audio features by total play count or listening time and identifying dominant mood clusters (or medians) would give a much truer picture of their listening habits.

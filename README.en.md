@@ -17,7 +17,7 @@ My 2022 attempt is archived on the [`2022`](https://github.com/csfive/CS50x/tree
 | 4 | [Memory](https://cs50.harvard.edu/x/weeks/4/) | [Pset 4](https://cs50.harvard.edu/x/psets/4/) | [04-memory](./04-memory) | ✅ |
 | 5 | [Data Structures](https://cs50.harvard.edu/x/weeks/5/) | [Pset 5](https://cs50.harvard.edu/x/psets/5/) | [05-data-structures](./05-data-structures) | ✅ |
 | 6 | [Python](https://cs50.harvard.edu/x/weeks/6/) | [Pset 6](https://cs50.harvard.edu/x/psets/6/) | [06-python](./06-python) | ✅ |
-| 7 | [SQL](https://cs50.harvard.edu/x/weeks/7/) | [Pset 7](https://cs50.harvard.edu/x/psets/7/) | — | ⬜ |
+| 7 | [SQL](https://cs50.harvard.edu/x/weeks/7/) | [Pset 7](https://cs50.harvard.edu/x/psets/7/) | [07-sql](./07-sql) | ✅ |
 | 8 | [HTML, CSS, JavaScript](https://cs50.harvard.edu/x/weeks/8/) | [Pset 8](https://cs50.harvard.edu/x/psets/8/) | — | ⬜ |
 | 9 | [Flask](https://cs50.harvard.edu/x/weeks/9/) | [Pset 9](https://cs50.harvard.edu/x/psets/9/) | — | ⬜ |
 | 10 | [The End](https://cs50.harvard.edu/x/weeks/10/) | — | — | ⬜ |
@@ -25,10 +25,10 @@ My 2022 attempt is archived on the [`2022`](https://github.com/csfive/CS50x/tree
 
 ## Usage
 
-Local builds/runs, `style50` / `check50` checks, and submissions for both C (Homebrew `libcs50`) and Python (`uv` `.venv`) on macOS are handled by the root [`Makefile`](./Makefile). Run `make` for help:
+Local builds/runs, `style50` / `check50` checks, and submissions for C (Homebrew `libcs50`), Python (`uv` `.venv`), and SQL (`sqlite3`) on macOS are handled by the root [`Makefile`](./Makefile). Run `make` for help:
 
 ```bash
-make r <name> [args...]   # Build/run (e.g. make r caesar 13; prefix 6/ for Week 6, e.g. 6/cash)
+make r <name> [args...]   # Build/run (e.g. make r caesar 13; prefix 6/ for Week 6; SQL e.g. make r movies 5)
 make s <name>             # Run style50 style check
 make c <name>             # Run check50 offline (-less/-more and 6/ mapped automatically)
 make c <name> UPDATE=1    # Refresh checks online and run locally
