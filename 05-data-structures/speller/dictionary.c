@@ -2,6 +2,10 @@
 
 #include <ctype.h>
 #include <stdbool.h>
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+#include <strings.h>
 
 #include "dictionary.h"
 
@@ -12,43 +16,90 @@ typedef struct node
     struct node *next;
 } node;
 
-// TODO: Choose number of buckets in hash table
-const unsigned int N = 26;
+// Number of buckets in hash table
+const unsigned int N = 100003;
 
 // Hash table
 node *table[N];
 
+unsigned int word_count = 0;
+
 // Returns true if word is in dictionary, else false
 bool check(const char *word)
 {
-    // TODO
+    node *cursor = table[hash(word)];
+    while (cursor != NULL)
+    {
+        if (strcasecmp(cursor->word, word) == 0)
+        {
+            return true;
+        }
+        cursor = cursor->next;
+    }
     return false;
 }
 
 // Hashes word to a number
 unsigned int hash(const char *word)
 {
-    // TODO: Improve this hash function
-    return toupper(word[0]) - 'A';
+    unsigned int sum = 0;
+    for (int i = 0; word[i] != '\0'; i++)
+    {
+        sum = sum * 31 + tolower(word[i]);
+    }
+    return sum % N;
 }
 
 // Loads dictionary into memory, returning true if successful, else false
 bool load(const char *dictionary)
 {
-    // TODO
-    return false;
+    FILE *input = fopen(dictionary, "r");
+    if (input == NULL)
+    {
+        return false;
+    }
+
+    char buffer[LENGTH + 1];
+    while (fscanf(input, "%s", buffer) != EOF)
+    {
+        node *n = malloc(sizeof(node));
+        if (n == NULL)
+        {
+            fclose(input);
+            unload();
+            return false;
+        }
+
+        strcpy(n->word, buffer);
+        unsigned int idx = hash(buffer);
+        n->next = table[idx];
+        table[idx] = n;
+        word_count++;
+    }
+    fclose(input);
+    return true;
 }
 
 // Returns number of words in dictionary if loaded, else 0 if not yet loaded
 unsigned int size(void)
 {
-    // TODO
-    return 0;
+    return word_count;
 }
 
 // Unloads dictionary from memory, returning true if successful, else false
 bool unload(void)
 {
-    // TODO
-    return false;
+    for (unsigned int i = 0; i < N; i++)
+    {
+        node *cursor = table[i];
+        while (cursor != NULL)
+        {
+            node *tmp = cursor;
+            cursor = cursor->next;
+            free(tmp);
+        }
+        table[i] = NULL;
+    }
+    word_count = 0;
+    return true;
 }
