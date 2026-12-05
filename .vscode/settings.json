@@ -5,8 +5,15 @@
     "--clang-tidy",
     "--header-insertion=never"
   ],
+  "python.defaultInterpreterPath": "${workspaceFolder}/.venv/bin/python",
   "[c]": {
     "editor.defaultFormatter": "llvm-vs-code-extensions.vscode-clangd",
+    "editor.formatOnSave": true,
+    "editor.insertSpaces": true,
+    "editor.tabSize": 4
+  },
+  "[python]": {
+    "editor.defaultFormatter": "charliermarsh.ruff",
     "editor.formatOnSave": true,
     "editor.insertSpaces": true,
     "editor.tabSize": 4

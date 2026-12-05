@@ -1,5 +1,6 @@
 export C_INCLUDE_PATH := /opt/homebrew/include
 export LIBRARY_PATH   := /opt/homebrew/lib
+export PATH           := $(CURDIR)/.venv/bin:$(PATH)
 
 CC      := clang
 CFLAGS  := -fsanitize=signed-integer-overflow -fsanitize=undefined -fsanitize=address \
@@ -22,12 +23,15 @@ ifeq ($(filter $(firstword $(MAKECMDGOALS)),$(ACTIONS)),$(firstword $(MAKECMDGOA
   endif
 endif
 
-DIR        := $(firstword $(wildcard $(NAME) 0*-*/$(NAME)))
-SRC        := $(firstword $(wildcard $(DIR)/*.c))
+DIR        := $(firstword $(wildcard $(NAME) $(if $(findstring /,$(NAME)),0$(subst /,-*/,$(NAME))) 0*-*/$(NAME)))
+C_SRCS     := $(wildcard $(DIR)/*.c)
+PY_SRCS    := $(wildcard $(DIR)/*.py)
+SRC        := $(firstword $(C_SRCS) $(PY_SRCS))
 BIN        := $(basename $(SRC))
-BASE_NAME  := $(notdir $(patsubst %/,%,$(NAME)))
-AUTO_SLUG  := $(subst -less,/less,$(subst -more,/more,$(BASE_NAME)))
-SLUG       := $(if $(S),$(S),$(AUTO_SLUG))
+BASE_NAME  := $(notdir $(patsubst %/,%,$(or $(DIR),$(NAME))))
+RAW_SLUG   := $(subst -less,/less,$(subst -more,/more,$(BASE_NAME)))
+IS_SENTIMENTAL := $(and $(findstring 06-python/,$(DIR)),$(filter-out dna,$(BASE_NAME)))
+SLUG       := $(if $(S),$(S),$(if $(IS_SENTIMENTAL),sentimental/)$(RAW_SLUG))
 CHECK_MODE = $(if $(REMOTE),,$(if $(UPDATE),--local,--offline))
 
 .DEFAULT_GOAL := help
@@ -35,30 +39,34 @@ CHECK_MODE = $(if $(REMOTE),,$(if $(UPDATE),--local,--offline))
 
 help:
 	@echo "Usage:"
-	@echo "  make r <name> [args...]   编译并运行（例：make r caesar 13；特殊参数用 ARGS=\"-1\"）"
+	@echo "  make r <name> [args...]   编译/运行（例：make r caesar 13；Week 6 重名题加 6/，如 make r 6/cash）"
 	@echo "  make s <name>             运行 style50 风格检查"
-	@echo "  make c <name>             离线运行 check50（-less/-more 自动映射）"
+	@echo "  make c <name>             离线运行 check50（-less/-more 与 6/ 自动映射）"
 	@echo "  make c <name> UPDATE=1    联网刷新用例库后运行"
 	@echo "  make c <name> REMOTE=1    上传云端运行（需要 valgrind 时使用）"
 	@echo "  make sub <name>           提交到 CS50（submit50）"
-	@echo "  make clean                清理所有 .c 对应的编译产物与 .dSYM"
+	@echo "  make clean                清理编译产物、.dSYM 与 __pycache__"
 
 b:
 	@test -n "$(NAME)" || { echo "Usage: make r <name> (e.g. make r me)"; exit 1; }
 	@test -n "$(DIR)" || { echo "Error: '$(NAME)' not found under $(NAME)/ or 0*-*/$(NAME)/"; exit 1; }
-	@if [ -f "$(DIR)/Makefile" ]; then $(MAKE) -C "$(DIR)"; else $(CC) $(CFLAGS) $(SRC) -o $(BIN) $(LDLIBS); fi
+	@if [ -f "$(DIR)/Makefile" ]; then $(MAKE) -C "$(DIR)"; \
+	elif [ -n "$(C_SRCS)" ]; then $(CC) $(CFLAGS) $(firstword $(C_SRCS)) -o $(BIN) $(LDLIBS); \
+	elif [ -n "$(PY_SRCS)" ]; then python3 -c "import ast, sys; [ast.parse(open(f).read(), f) for f in sys.argv[1:]]" $(PY_SRCS); \
+	else echo "Error: no .c or .py source found in $(DIR)"; exit 1; fi
 
 build: b
 
 r: b
-	./$(BIN)$(if $(RUN_ARGS), $(RUN_ARGS))$(if $(ARGS), $(ARGS))
+	@if [ -n "$(C_SRCS)" ]; then ./$(BIN)$(if $(RUN_ARGS), $(RUN_ARGS))$(if $(ARGS), $(ARGS)); \
+	else cd $(DIR) && python3 $(notdir $(firstword $(PY_SRCS)))$(if $(RUN_ARGS), $(RUN_ARGS))$(if $(ARGS), $(ARGS)); fi
 
 run: r
 
 s:
 	@test -n "$(NAME)" || { echo "Usage: make s <name> (e.g. make s me)"; exit 1; }
 	@test -n "$(DIR)" || { echo "Error: '$(NAME)' not found under $(NAME)/ or 0*-*/$(NAME)/"; exit 1; }
-	style50 $(wildcard $(DIR)/*.c)
+	style50 $(C_SRCS) $(PY_SRCS)
 
 style: s
 
@@ -78,3 +86,5 @@ submit: sub
 
 clean:
 	@find . -maxdepth 4 -name '*.c' -exec sh -c 'for f; do rm -f "$${f%.c}"; rm -rf "$${f%.c}.dSYM"; done' _ {} +
+	@find . -maxdepth 4 -type d -name '__pycache__' -exec rm -rf {} +
+	@find . -maxdepth 4 -name '*.pyc' -delete
