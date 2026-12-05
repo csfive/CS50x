@@ -71,7 +71,7 @@ r: b
 	else \
 		sqlite3 -box $(notdir $(DB_FILE)); \
 	fi; \
-	else echo "Serving $(DIR) at http://127.0.0.1:$(or $(firstword $(RUN_ARGS) $(ARGS)),8000)"; cd $(DIR) && python3 -m http.server -b 127.0.0.1 $(or $(firstword $(RUN_ARGS) $(ARGS)),8000); fi
+	else cd $(DIR) && python3 -m http.server -b 127.0.0.1 $(or $(firstword $(RUN_ARGS) $(ARGS)),8000); fi
 
 run: r
 
