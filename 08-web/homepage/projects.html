@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+
+<html lang="en">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+        <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+        <link href="styles.css" rel="stylesheet">
+        <script defer src="app.js"></script>
+        <title>CS Five — Work</title>
+    </head>
+    <body>
+        <header>
+            <nav class="navbar navbar-expand-md border-bottom site-nav">
+                <div class="container">
+                    <a class="navbar-brand brand-mark" href="index.html">CS FIVE / 2026</a>
+                    <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-controls="mainNav" aria-expanded="false" aria-label="Toggle navigation">
+                        <span class="navbar-toggler-icon"></span>
+                    </button>
+                    <div class="collapse navbar-collapse" id="mainNav">
+                        <ul class="navbar-nav ms-auto me-3 mb-2 mb-md-0 gap-md-4">
+                            <li class="nav-item"><a class="nav-link" href="index.html">01 Index</a></li>
+                            <li class="nav-item"><a class="nav-link active" aria-current="page" href="projects.html">02 Work</a></li>
+                            <li class="nav-item"><a class="nav-link" href="notes.html">03 Notes</a></li>
+                            <li class="nav-item"><a class="nav-link" href="contact.html">04 Contact</a></li>
+                        </ul>
+                        <button id="themeToggle" type="button" class="theme-btn">DARK</button>
+                    </div>
+                </div>
+            </nav>
+        </header>
+
+        <main class="container py-5">
+            <div class="d-flex justify-content-between align-items-end flex-wrap gap-3 mb-4">
+                <div>
+                    <p class="hero-kicker mb-2">02 / SELECTED WORK</p>
+                    <h1 class="h2 fw-semibold mb-0" style="letter-spacing: -0.03em;">Completed <span class="serif-italic fs-1">Problem Sets</span></h1>
+                </div>
+                <div class="d-flex flex-wrap gap-1" role="group" aria-label="Filter projects">
+                    <button type="button" class="filter-tab active" data-filter="all">All</button>
+                    <button type="button" class="filter-tab" data-filter="c">C</button>
+                    <button type="button" class="filter-tab" data-filter="python">Python</button>
+                    <button type="button" class="filter-tab" data-filter="sql">SQL</button>
+                </div>
+            </div>
+
+            <div class="table-responsive">
+                <table class="table align-middle editorial-table">
+                    <thead>
+                        <tr>
+                            <th>No.</th>
+                            <th>Problem</th>
+                            <th>Stack</th>
+                            <th>Focus</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr data-category="c">
+                            <td class="mono small" style="color: var(--muted);">01</td>
+                            <td class="fw-medium">Tideman</td>
+                            <td><span class="tag-chip">C</span></td>
+                            <td style="color: var(--muted);">Ranked-pairs graph cycle detection with recursion</td>
+                        </tr>
+                        <tr data-category="c">
+                            <td class="mono small" style="color: var(--muted);">02</td>
+                            <td class="fw-medium">Filter &amp; Recover</td>
+                            <td><span class="tag-chip">C</span></td>
+                            <td style="color: var(--muted);">2D pixel convolution and raw JPEG signature recovery</td>
+                        </tr>
+                        <tr data-category="c">
+                            <td class="mono small" style="color: var(--muted);">03</td>
+                            <td class="fw-medium">Speller</td>
+                            <td><span class="tag-chip">C</span></td>
+                            <td style="color: var(--muted);">Polynomial hash table verified leak-free in Valgrind</td>
+                        </tr>
+                        <tr data-category="python">
+                            <td class="mono small" style="color: var(--muted);">04</td>
+                            <td class="fw-medium">DNA</td>
+                            <td><span class="tag-chip">PYTHON</span></td>
+                            <td style="color: var(--muted);">Sliding-window STR counting and CSV profile matching</td>
+                        </tr>
+                        <tr data-category="sql">
+                            <td class="mono small" style="color: var(--muted);">05</td>
+                            <td class="fw-medium">Movies</td>
+                            <td><span class="tag-chip">SQL</span></td>
+                            <td style="color: var(--muted);">Scalar subqueries tuned for unindexed IMDb junction tables</td>
+                        </tr>
+                        <tr data-category="sql">
+                            <td class="mono small" style="color: var(--muted);">06</td>
+                            <td class="fw-medium">Fiftyville</td>
+                            <td><span class="tag-chip">SQL</span></td>
+                            <td style="color: var(--muted);">Multi-table forensic log correlation across 10 tables</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </main>
+
+        <footer class="site-footer border-top py-4">
+            <div class="container d-flex justify-content-between flex-wrap gap-2">
+                <span>CS50X // WEEK 08</span>
+                <span>
+                    <a href="index.html">INDEX</a> /
+                    <a href="projects.html">WORK</a> /
+                    <a href="notes.html">NOTES</a> /
+                    <a href="contact.html">CONTACT</a>
+                </span>
+            </div>
+        </footer>
+    </body>
+</html>

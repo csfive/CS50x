@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+
+<html lang="en">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+        <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+        <link href="styles.css" rel="stylesheet">
+        <script defer src="app.js"></script>
+        <title>CS Five — Notes</title>
+    </head>
+    <body>
+        <header>
+            <nav class="navbar navbar-expand-md border-bottom site-nav">
+                <div class="container">
+                    <a class="navbar-brand brand-mark" href="index.html">CS FIVE / 2026</a>
+                    <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-controls="mainNav" aria-expanded="false" aria-label="Toggle navigation">
+                        <span class="navbar-toggler-icon"></span>
+                    </button>
+                    <div class="collapse navbar-collapse" id="mainNav">
+                        <ul class="navbar-nav ms-auto me-3 mb-2 mb-md-0 gap-md-4">
+                            <li class="nav-item"><a class="nav-link" href="index.html">01 Index</a></li>
+                            <li class="nav-item"><a class="nav-link" href="projects.html">02 Work</a></li>
+                            <li class="nav-item"><a class="nav-link active" aria-current="page" href="notes.html">03 Notes</a></li>
+                            <li class="nav-item"><a class="nav-link" href="contact.html">04 Contact</a></li>
+                        </ul>
+                        <button id="themeToggle" type="button" class="theme-btn">DARK</button>
+                    </div>
+                </div>
+            </nav>
+        </header>
+
+        <main class="container py-5">
+            <div class="d-flex justify-content-between align-items-end flex-wrap gap-3 mb-4">
+                <div>
+                    <p class="hero-kicker mb-2">03 / FIELD NOTES</p>
+                    <h1 class="h2 fw-semibold mb-0" style="letter-spacing: -0.03em;">Evergreen <span class="serif-italic fs-1">Mental Models</span></h1>
+                </div>
+                <input id="noteSearch" type="search" class="mono-input mono" placeholder="Filter notes..." aria-label="Filter notes">
+            </div>
+
+            <div class="row g-0 swiss-grid">
+                <article class="col-12 col-md-6 swiss-cell note-item">
+                    <span class="cell-index mb-3">NOTE 01 / RECURSION</span>
+                    <div>
+                        <h2 class="h5 fw-semibold mb-2">Call Stack Unwinding</h2>
+                        <p class="small mb-0" style="color: var(--muted);">Every recursive call allocates an independent stack frame; base cases stop growth and unwind cleanly.</p>
+                    </div>
+                </article>
+                <article class="col-12 col-md-6 swiss-cell note-item">
+                    <span class="cell-index mb-3">NOTE 02 / MEMORY</span>
+                    <div>
+                        <h2 class="h5 fw-semibold mb-2">Heap Ownership &amp; ASan</h2>
+                        <p class="small mb-0" style="color: var(--muted);">Save <code>ptr-&gt;next</code> before <code>free(ptr)</code> to eliminate use-after-free bugs in linked structures.</p>
+                    </div>
+                </article>
+                <article class="col-12 col-md-6 swiss-cell note-item">
+                    <span class="cell-index mb-3">NOTE 03 / PYTHON</span>
+                    <div>
+                        <h2 class="h5 fw-semibold mb-2">Floating Point &amp; Comprehensions</h2>
+                        <p class="small mb-0" style="color: var(--muted);">Round dollar inputs before integer math with <code>round(dollars * 100)</code> and prefer generator expressions.</p>
+                    </div>
+                </article>
+                <article class="col-12 col-md-6 swiss-cell note-item">
+                    <span class="cell-index mb-3">NOTE 04 / SQLITE</span>
+                    <div>
+                        <h2 class="h5 fw-semibold mb-2">Subqueries vs. Unindexed Joins</h2>
+                        <p class="small mb-0" style="color: var(--muted);">On unindexed junction tables like IMDb's <code>stars</code>, nested scalar subqueries can run 20x faster.</p>
+                    </div>
+                </article>
+            </div>
+        </main>
+
+        <footer class="site-footer border-top py-4">
+            <div class="container d-flex justify-content-between flex-wrap gap-2">
+                <span>CS50X // WEEK 08</span>
+                <span>
+                    <a href="index.html">INDEX</a> /
+                    <a href="projects.html">WORK</a> /
+                    <a href="notes.html">NOTES</a> /
+                    <a href="contact.html">CONTACT</a>
+                </span>
+            </div>
+        </footer>
+    </body>
+</html>

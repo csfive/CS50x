@@ -18,17 +18,17 @@
 | 5 | [Data Structures](https://cs50.harvard.edu/x/weeks/5/) | [Pset 5](https://cs50.harvard.edu/x/psets/5/) | [05-data-structures](./05-data-structures) | ✅ |
 | 6 | [Python](https://cs50.harvard.edu/x/weeks/6/) | [Pset 6](https://cs50.harvard.edu/x/psets/6/) | [06-python](./06-python) | ✅ |
 | 7 | [SQL](https://cs50.harvard.edu/x/weeks/7/) | [Pset 7](https://cs50.harvard.edu/x/psets/7/) | [07-sql](./07-sql) | ✅ |
-| 8 | [HTML, CSS, JavaScript](https://cs50.harvard.edu/x/weeks/8/) | [Pset 8](https://cs50.harvard.edu/x/psets/8/) | — | ⬜ |
+| 8 | [HTML, CSS, JavaScript](https://cs50.harvard.edu/x/weeks/8/) | [Pset 8](https://cs50.harvard.edu/x/psets/8/) | [08-web](./08-web) | ✅ |
 | 9 | [Flask](https://cs50.harvard.edu/x/weeks/9/) | [Pset 9](https://cs50.harvard.edu/x/psets/9/) | — | ⬜ |
 | 10 | [The End](https://cs50.harvard.edu/x/weeks/10/) | — | — | ⬜ |
 | ✦ | [Final Project](https://cs50.harvard.edu/x/project/) | — | — | ⬜ |
 
 ## 本地运行
 
-macOS 本地通过根目录 [`Makefile`](./Makefile) 统一管理 C（Homebrew `libcs50`）、Python（`uv` `.venv`）与 SQL（`sqlite3`）的运行、自检与提交，直接运行 `make` 查看帮助：
+macOS 本地通过根目录 [`Makefile`](./Makefile) 统一管理 C（Homebrew `libcs50`）、Python（`uv` `.venv`）、SQL（`sqlite3`）与静态网页预览的运行、自检与提交，直接运行 `make` 查看帮助：
 
 ```bash
-make r <name> [args...]   # 编译/运行（例：make r caesar 13；重名 Python 题写 6/cash；SQL 题如 make r movies 5）
+make r <name> [args...]   # 运行/预览（例：make r caesar 13、make r 6/cash、make r movies 5、make r homepage）
 make s <name>             # 运行 style50 风格检查
 make c <name>             # 离线运行 check50（-less/-more 与 6/ 自动映射）
 make c <name> UPDATE=1    # 联网刷新用例库后运行

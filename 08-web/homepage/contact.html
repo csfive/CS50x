@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+
+<html lang="en">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+        <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+        <link href="styles.css" rel="stylesheet">
+        <script defer src="app.js"></script>
+        <title>CS Five — Contact</title>
+    </head>
+    <body>
+        <header>
+            <nav class="navbar navbar-expand-md border-bottom site-nav">
+                <div class="container">
+                    <a class="navbar-brand brand-mark" href="index.html">CS FIVE / 2026</a>
+                    <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-controls="mainNav" aria-expanded="false" aria-label="Toggle navigation">
+                        <span class="navbar-toggler-icon"></span>
+                    </button>
+                    <div class="collapse navbar-collapse" id="mainNav">
+                        <ul class="navbar-nav ms-auto me-3 mb-2 mb-md-0 gap-md-4">
+                            <li class="nav-item"><a class="nav-link" href="index.html">01 Index</a></li>
+                            <li class="nav-item"><a class="nav-link" href="projects.html">02 Work</a></li>
+                            <li class="nav-item"><a class="nav-link" href="notes.html">03 Notes</a></li>
+                            <li class="nav-item"><a class="nav-link active" aria-current="page" href="contact.html">04 Contact</a></li>
+                        </ul>
+                        <button id="themeToggle" type="button" class="theme-btn">DARK</button>
+                    </div>
+                </div>
+            </nav>
+        </header>
+
+        <main class="container py-5">
+            <div class="row g-5">
+                <div class="col-12 col-md-5">
+                    <p class="hero-kicker mb-2">04 / CONTACT</p>
+                    <h1 class="h2 fw-semibold mb-3" style="letter-spacing: -0.03em;">Send a <span class="serif-italic fs-1">Note</span></h1>
+                    <p class="small mb-4" style="color: var(--muted);">
+                        Static form handled client-side in JavaScript. Use it to test validation and confirmation feedback.
+                    </p>
+                    <div class="border-top pt-3 mono small" style="border-color: var(--line) !important; color: var(--muted);">
+                        GITHUB // CSFIVE<br>
+                        TRACK // CS50X 2026
+                    </div>
+                </div>
+
+                <div class="col-12 col-md-7">
+                    <div id="contactAlert" class="p-3 mb-3 mono-alert d-none" role="alert"></div>
+
+                    <form id="contactForm" class="p-4 border" style="border-color: var(--line) !important;">
+                        <div class="mb-3">
+                            <label for="senderName" class="form-label mono small" style="color: var(--muted);">NAME</label>
+                            <input id="senderName" type="text" class="form-control mono-input" placeholder="Your name" required>
+                        </div>
+                        <div class="mb-4">
+                            <label for="senderMessage" class="form-label mono small" style="color: var(--muted);">MESSAGE</label>
+                            <textarea id="senderMessage" class="form-control mono-input" rows="4" placeholder="What are you building?" required></textarea>
+                        </div>
+                        <button type="submit" class="btn-mono-solid">SEND MESSAGE &rarr;</button>
+                    </form>
+                </div>
+            </div>
+        </main>
+
+        <footer class="site-footer border-top py-4">
+            <div class="container d-flex justify-content-between flex-wrap gap-2">
+                <span>CS50X // WEEK 08</span>
+                <span>
+                    <a href="index.html">INDEX</a> /
+                    <a href="projects.html">WORK</a> /
+                    <a href="notes.html">NOTES</a> /
+                    <a href="contact.html">CONTACT</a>
+                </span>
+            </div>
+        </footer>
+    </body>
+</html>

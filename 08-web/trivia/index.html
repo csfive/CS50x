@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+
+<html lang="en">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+        <link href="styles.css" rel="stylesheet">
+        <title>Trivia — CS50x</title>
+        <script>
+            document.addEventListener('DOMContentLoaded', function() {
+                const choiceButtons = document.querySelectorAll('.choice');
+                const mcFeedback = document.querySelector('#mc-feedback');
+                const input = document.querySelector('#fr-input');
+                const checkBtn = document.querySelector('#fr-check');
+                const frFeedback = document.querySelector('#fr-feedback');
+                const scoreEl = document.querySelector('#score');
+
+                let mcSolved = false;
+                let frSolved = false;
+
+                function updateScore() {
+                    const count = (mcSolved ? 1 : 0) + (frSolved ? 1 : 0);
+                    scoreEl.textContent = count + '/2 SOLVED';
+                }
+
+                function selectChoice(button) {
+                    choiceButtons.forEach(function(btn) {
+                        btn.style.backgroundColor = '';
+                        btn.style.borderColor = '';
+                        btn.style.color = '';
+                    });
+
+                    if (button.dataset.correct === 'true') {
+                        button.style.backgroundColor = 'green';
+                        button.style.borderColor = 'green';
+                        button.style.color = '#fff';
+                        mcFeedback.textContent = 'Correct!';
+                        mcFeedback.className = 'feedback is-correct';
+                        mcSolved = true;
+                    }
+                    else {
+                        button.style.backgroundColor = 'red';
+                        button.style.borderColor = 'red';
+                        button.style.color = '#fff';
+                        mcFeedback.textContent = 'Incorrect';
+                        mcFeedback.className = 'feedback is-incorrect';
+                        mcSolved = false;
+                    }
+                    updateScore();
+                }
+
+                choiceButtons.forEach(function(button) {
+                    button.addEventListener('click', function() {
+                        selectChoice(button);
+                    });
+                });
+
+                function checkFreeResponse() {
+                    const answer = input.value.trim().toLowerCase();
+                    if (answer === 'join') {
+                        input.style.backgroundColor = 'green';
+                        input.style.borderColor = 'green';
+                        input.style.color = '#fff';
+                        frFeedback.textContent = 'Correct!';
+                        frFeedback.className = 'feedback is-correct';
+                        frSolved = true;
+                    }
+                    else {
+                        input.style.backgroundColor = 'red';
+                        input.style.borderColor = 'red';
+                        input.style.color = '#fff';
+                        frFeedback.textContent = 'Incorrect';
+                        frFeedback.className = 'feedback is-incorrect';
+                        frSolved = false;
+                    }
+                    updateScore();
+                }
+
+                checkBtn.addEventListener('click', checkFreeResponse);
+                input.addEventListener('keydown', function(event) {
+                    if (event.key === 'Enter') {
+                        checkFreeResponse();
+                    }
+                });
+
+                document.addEventListener('keydown', function(event) {
+                    if (document.activeElement === input) {
+                        return;
+                    }
+                    const keyMap = { '1': 0, '2': 1, '3': 2, '4': 3, 'a': 0, 'b': 1, 'c': 2, 'd': 3 };
+                    const idx = keyMap[event.key.toLowerCase()];
+                    if (idx !== undefined && choiceButtons[idx]) {
+                        selectChoice(choiceButtons[idx]);
+                    }
+                });
+            });
+        </script>
+    </head>
+    <body>
+        <main class="sheet">
+            <header class="masthead">
+                <div class="meta-row">
+                    <span>CS50X · WEEK 08</span>
+                    <span id="score">0/2 SOLVED</span>
+                </div>
+                <h1>Trivia <em>Check</em></h1>
+            </header>
+
+            <section class="block">
+                <div class="block-label">01 / MULTIPLE CHOICE</div>
+                <h3>Which data structure operates on a Last-In, First-Out (LIFO) principle?</h3>
+                <div class="choices">
+                    <button type="button" class="choice" data-correct="false">
+                        <span class="kbd">A</span>
+                        <span>Queue</span>
+                    </button>
+                    <button type="button" class="choice" data-correct="true">
+                        <span class="kbd">B</span>
+                        <span>Stack</span>
+                    </button>
+                    <button type="button" class="choice" data-correct="false">
+                        <span class="kbd">C</span>
+                        <span>Hash Table</span>
+                    </button>
+                    <button type="button" class="choice" data-correct="false">
+                        <span class="kbd">D</span>
+                        <span>Linked List</span>
+                    </button>
+                </div>
+                <p id="mc-feedback" class="feedback"></p>
+            </section>
+
+            <section class="block">
+                <div class="block-label">02 / FREE RESPONSE</div>
+                <h3>Which SQL keyword combines rows from two or more tables based on a related column?</h3>
+                <div class="free-response">
+                    <input id="fr-input" type="text" placeholder="Type keyword (e.g. SELECT)..." autocomplete="off">
+                    <button id="fr-check" class="submit-btn" type="button">Check &crarr;</button>
+                </div>
+                <p id="fr-feedback" class="feedback"></p>
+            </section>
+        </main>
+    </body>
+</html>
