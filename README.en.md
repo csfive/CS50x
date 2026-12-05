@@ -16,7 +16,7 @@ My 2022 attempt is archived on the [`2022`](https://github.com/csfive/CS50x/tree
 | 3 | [Algorithms](https://cs50.harvard.edu/x/weeks/3/) | [Pset 3](https://cs50.harvard.edu/x/psets/3/) | [03-algorithms](./03-algorithms) | ✅ |
 | 4 | [Memory](https://cs50.harvard.edu/x/weeks/4/) | [Pset 4](https://cs50.harvard.edu/x/psets/4/) | [04-memory](./04-memory) | ✅ |
 | 5 | [Data Structures](https://cs50.harvard.edu/x/weeks/5/) | [Pset 5](https://cs50.harvard.edu/x/psets/5/) | [05-data-structures](./05-data-structures) | ✅ |
-| 6 | [Python](https://cs50.harvard.edu/x/weeks/6/) | [Pset 6](https://cs50.harvard.edu/x/psets/6/) | — | ⬜ |
+| 6 | [Python](https://cs50.harvard.edu/x/weeks/6/) | [Pset 6](https://cs50.harvard.edu/x/psets/6/) | [06-python](./06-python) | ✅ |
 | 7 | [SQL](https://cs50.harvard.edu/x/weeks/7/) | [Pset 7](https://cs50.harvard.edu/x/psets/7/) | — | ⬜ |
 | 8 | [HTML, CSS, JavaScript](https://cs50.harvard.edu/x/weeks/8/) | [Pset 8](https://cs50.harvard.edu/x/psets/8/) | — | ⬜ |
 | 9 | [Flask](https://cs50.harvard.edu/x/weeks/9/) | [Pset 9](https://cs50.harvard.edu/x/psets/9/) | — | ⬜ |
@@ -25,16 +25,16 @@ My 2022 attempt is archived on the [`2022`](https://github.com/csfive/CS50x/tree
 
 ## Usage
 
-Local builds, runs, `style50` / `check50` checks, and submissions on macOS are handled by the root [`Makefile`](./Makefile) (linking Homebrew `libcs50`). Run `make` for help:
+Local builds/runs, `style50` / `check50` checks, and submissions for both C (Homebrew `libcs50`) and Python (`uv` `.venv`) on macOS are handled by the root [`Makefile`](./Makefile). Run `make` for help:
 
 ```bash
-make r <name> [args...]   # Compile and run (e.g. make r caesar 13; use ARGS="-1" for flags)
+make r <name> [args...]   # Build/run (e.g. make r caesar 13; prefix 6/ for Week 6, e.g. 6/cash)
 make s <name>             # Run style50 style check
-make c <name>             # Run check50 offline (-less/-more mapped automatically)
+make c <name>             # Run check50 offline (-less/-more and 6/ mapped automatically)
 make c <name> UPDATE=1    # Refresh checks online and run locally
 make c <name> REMOTE=1    # Run remotely on CS50 (needed for valgrind)
 make sub <name>           # Submit to CS50 (submit50)
-make clean                # Remove compiled binaries and .dSYM bundles for all .c files
+make clean                # Remove compiled binaries, .dSYM bundles, and __pycache__
 ```
 
 ## Resources
