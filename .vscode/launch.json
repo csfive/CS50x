@@ -11,6 +11,15 @@
       "terminal": "integrated",
       "internalConsoleOptions": "neverOpen",
       "preLaunchTask": "build current"
+    },
+    {
+      "name": "Debug current Python file",
+      "type": "debugpy",
+      "request": "launch",
+      "program": "${file}",
+      "args": [], // 需要传参时修改
+      "cwd": "${fileDirname}",
+      "console": "integratedTerminal"
     }
   ]
 }
