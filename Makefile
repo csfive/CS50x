@@ -26,6 +26,8 @@ endif
 DIR        := $(firstword $(wildcard $(NAME) $(if $(findstring /,$(NAME)),0$(subst /,-*/,$(NAME))) 0*-*/$(NAME)))
 C_SRCS     := $(wildcard $(DIR)/*.c)
 PY_SRCS    := $(wildcard $(DIR)/*.py)
+SQL_SRCS   := $(wildcard $(DIR)/*.sql)
+DB_FILE    := $(firstword $(wildcard $(DIR)/*.db))
 SRC        := $(firstword $(C_SRCS) $(PY_SRCS))
 BIN        := $(basename $(SRC))
 BASE_NAME  := $(notdir $(patsubst %/,%,$(or $(DIR),$(NAME))))
@@ -39,7 +41,7 @@ CHECK_MODE = $(if $(REMOTE),,$(if $(UPDATE),--local,--offline))
 
 help:
 	@echo "Usage:"
-	@echo "  make r <name> [args...]   编译/运行（例：make r caesar 13；Week 6 重名题加 6/，如 make r 6/cash）"
+	@echo "  make r <name> [args...]   编译/运行（例：make r caesar 13；Week 6 重名加 6/；SQL 题如 make r movies 5）"
 	@echo "  make s <name>             运行 style50 风格检查"
 	@echo "  make c <name>             离线运行 check50（-less/-more 与 6/ 自动映射）"
 	@echo "  make c <name> UPDATE=1    联网刷新用例库后运行"
@@ -53,20 +55,28 @@ b:
 	@if [ -f "$(DIR)/Makefile" ]; then $(MAKE) -C "$(DIR)"; \
 	elif [ -n "$(C_SRCS)" ]; then $(CC) $(CFLAGS) $(firstword $(C_SRCS)) -o $(BIN) $(LDLIBS); \
 	elif [ -n "$(PY_SRCS)" ]; then python3 -c "import ast, sys; [ast.parse(open(f).read(), f) for f in sys.argv[1:]]" $(PY_SRCS); \
-	else echo "Error: no .c or .py source found in $(DIR)"; exit 1; fi
+	elif [ -n "$(DB_FILE)$(SQL_SRCS)" ]; then true; \
+	else echo "Error: no .c, .py, or .sql source found in $(DIR)"; exit 1; fi
 
 build: b
 
 r: b
 	@if [ -n "$(C_SRCS)" ]; then ./$(BIN)$(if $(RUN_ARGS), $(RUN_ARGS))$(if $(ARGS), $(ARGS)); \
-	else cd $(DIR) && python3 $(notdir $(firstword $(PY_SRCS)))$(if $(RUN_ARGS), $(RUN_ARGS))$(if $(ARGS), $(ARGS)); fi
+	elif [ -n "$(PY_SRCS)" ]; then cd $(DIR) && python3 $(notdir $(firstword $(PY_SRCS)))$(if $(RUN_ARGS), $(RUN_ARGS))$(if $(ARGS), $(ARGS)); \
+	else cd $(DIR) && if [ -n "$(strip $(RUN_ARGS) $(ARGS))" ]; then \
+		f="$(firstword $(RUN_ARGS) $(ARGS))"; \
+		[ -f "$$f" ] || f="$${f%.sql}.sql"; \
+		sqlite3 -box $(notdir $(DB_FILE)) < "$$f"; \
+	else \
+		sqlite3 -box $(notdir $(DB_FILE)); \
+	fi; fi
 
 run: r
 
 s:
 	@test -n "$(NAME)" || { echo "Usage: make s <name> (e.g. make s me)"; exit 1; }
 	@test -n "$(DIR)" || { echo "Error: '$(NAME)' not found under $(NAME)/ or 0*-*/$(NAME)/"; exit 1; }
-	style50 $(C_SRCS) $(PY_SRCS)
+	style50 $(C_SRCS) $(PY_SRCS) $(SQL_SRCS)
 
 style: s
 
