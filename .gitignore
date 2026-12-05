@@ -6,4 +6,5 @@ a.out
 __pycache__/
 *.pyc
 .venv/
+*.db
 notes/
