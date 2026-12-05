@@ -16,7 +16,7 @@
 | 3 | [Algorithms](https://cs50.harvard.edu/x/weeks/3/) | [Pset 3](https://cs50.harvard.edu/x/psets/3/) | [03-algorithms](./03-algorithms) | ✅ |
 | 4 | [Memory](https://cs50.harvard.edu/x/weeks/4/) | [Pset 4](https://cs50.harvard.edu/x/psets/4/) | [04-memory](./04-memory) | ✅ |
 | 5 | [Data Structures](https://cs50.harvard.edu/x/weeks/5/) | [Pset 5](https://cs50.harvard.edu/x/psets/5/) | [05-data-structures](./05-data-structures) | ✅ |
-| 6 | [Python](https://cs50.harvard.edu/x/weeks/6/) | [Pset 6](https://cs50.harvard.edu/x/psets/6/) | — | ⬜ |
+| 6 | [Python](https://cs50.harvard.edu/x/weeks/6/) | [Pset 6](https://cs50.harvard.edu/x/psets/6/) | [06-python](./06-python) | ✅ |
 | 7 | [SQL](https://cs50.harvard.edu/x/weeks/7/) | [Pset 7](https://cs50.harvard.edu/x/psets/7/) | — | ⬜ |
 | 8 | [HTML, CSS, JavaScript](https://cs50.harvard.edu/x/weeks/8/) | [Pset 8](https://cs50.harvard.edu/x/psets/8/) | — | ⬜ |
 | 9 | [Flask](https://cs50.harvard.edu/x/weeks/9/) | [Pset 9](https://cs50.harvard.edu/x/psets/9/) | — | ⬜ |
@@ -25,16 +25,16 @@
 
 ## 本地运行
 
-macOS 本地通过根目录 [`Makefile`](./Makefile) 链接 Homebrew `libcs50` 并封装运行、自检与提交，直接运行 `make` 查看帮助：
+macOS 本地通过根目录 [`Makefile`](./Makefile) 统一管理 C（Homebrew `libcs50`）与 Python（`uv` `.venv`）的运行、自检与提交，直接运行 `make` 查看帮助：
 
 ```bash
-make r <name> [args...]   # 编译并运行（例：make r caesar 13；特殊参数用 ARGS="-1"）
+make r <name> [args...]   # 编译/运行（例：make r caesar 13；重名 Python 题写 6/cash）
 make s <name>             # 运行 style50 风格检查
-make c <name>             # 离线运行 check50（-less/-more 自动映射）
+make c <name>             # 离线运行 check50（-less/-more 与 6/ 自动映射）
 make c <name> UPDATE=1    # 联网刷新用例库后运行
 make c <name> REMOTE=1    # 上传云端运行（需要 valgrind 时使用）
 make sub <name>           # 提交到 CS50（submit50）
-make clean                # 清理所有 .c 对应的编译产物与 .dSYM
+make clean                # 清理编译产物、.dSYM 与 __pycache__
 ```
 
 ## 资源
