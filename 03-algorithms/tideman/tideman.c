@@ -157,9 +157,9 @@ void sort_pairs(void)
             if (preferences[pairs[j].winner][pairs[j].loser] <
                 preferences[pairs[j + 1].winner][pairs[j + 1].loser])
             {
-                pair temp = pairs[j];
+                pair tmp = pairs[j];
                 pairs[j] = pairs[j + 1];
-                pairs[j + 1] = temp;
+                pairs[j + 1] = tmp;
                 swapped = true;
             }
         }

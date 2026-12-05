@@ -53,12 +53,12 @@ bool is_valid(string s)
             return false;
         }
 
-        int index = toupper(s[i]) - 'A';
-        if (seen[index])
+        int idx = toupper(s[i]) - 'A';
+        if (seen[idx])
         {
             return false;
         }
-        seen[index] = true;
+        seen[idx] = true;
     }
 
     return true;

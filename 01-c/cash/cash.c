@@ -8,7 +8,7 @@ int main(void)
 {
     int cents = get_cents();
     int coins = count_coins(cents);
-    printf("%d\n", coins);
+    printf("%i\n", coins);
     return 0;
 }
 

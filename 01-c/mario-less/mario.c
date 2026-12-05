@@ -7,20 +7,20 @@ void print_chars(char c, int count);
 
 int main(void)
 {
-    int n = get_height();
-    print_pyramid(n);
+    int height = get_height();
+    print_pyramid(height);
     return 0;
 }
 
 int get_height(void)
 {
-    int n;
+    int height;
     do
     {
-        n = get_int("Height: ");
+        height = get_int("Height: ");
     }
-    while (n <= 0);
-    return n;
+    while (height <= 0);
+    return height;
 }
 
 void print_pyramid(int height)
