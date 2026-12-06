@@ -20,8 +20,8 @@
 | 7 | [SQL](https://cs50.harvard.edu/x/weeks/7/) | [Pset 7](https://cs50.harvard.edu/x/psets/7/) | [07-sql](./07-sql) | ✅ |
 | 8 | [HTML, CSS, JavaScript](https://cs50.harvard.edu/x/weeks/8/) | [Pset 8](https://cs50.harvard.edu/x/psets/8/) | [08-web](./08-web) | ✅ |
 | 9 | [Flask](https://cs50.harvard.edu/x/weeks/9/) | [Pset 9](https://cs50.harvard.edu/x/psets/9/) | [09-flask](./09-flask) | ✅ |
-| 10 | [The End](https://cs50.harvard.edu/x/weeks/10/) | — | — | ⬜ |
-| ✦ | [Final Project](https://cs50.harvard.edu/x/project/) | — | — | ⬜ |
+| 10 | [The End](https://cs50.harvard.edu/x/weeks/10/) | — | — | ✅ |
+| ✦ | [Final Project](https://cs50.harvard.edu/x/project/) | — | — | ⏸️ |
 
 ## 本地运行
 
