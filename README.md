@@ -19,22 +19,39 @@
 | 6 | [Python](https://cs50.harvard.edu/x/weeks/6/) | [Pset 6](https://cs50.harvard.edu/x/psets/6/) | [06-python](./06-python) | ✅ |
 | 7 | [SQL](https://cs50.harvard.edu/x/weeks/7/) | [Pset 7](https://cs50.harvard.edu/x/psets/7/) | [07-sql](./07-sql) | ✅ |
 | 8 | [HTML, CSS, JavaScript](https://cs50.harvard.edu/x/weeks/8/) | [Pset 8](https://cs50.harvard.edu/x/psets/8/) | [08-web](./08-web) | ✅ |
-| 9 | [Flask](https://cs50.harvard.edu/x/weeks/9/) | [Pset 9](https://cs50.harvard.edu/x/psets/9/) | — | ⬜ |
+| 9 | [Flask](https://cs50.harvard.edu/x/weeks/9/) | [Pset 9](https://cs50.harvard.edu/x/psets/9/) | [09-flask](./09-flask) | ✅ |
 | 10 | [The End](https://cs50.harvard.edu/x/weeks/10/) | — | — | ⬜ |
 | ✦ | [Final Project](https://cs50.harvard.edu/x/project/) | — | — | ⬜ |
 
 ## 本地运行
 
-macOS 本地通过根目录 [`Makefile`](./Makefile) 统一管理 C（Homebrew `libcs50`）、Python（`uv` `.venv`）、SQL（`sqlite3`）与静态网页预览的运行、自检与提交，直接运行 `make` 查看帮助：
+macOS 本地通过根目录 [`Makefile`](./Makefile) 统一管理 C（Homebrew `libcs50`）、Python / Flask（`uv` `.venv`）、SQL（`sqlite3`）与静态网页预览的运行、自检与提交。
+
+首次拉取后先准备环境：
 
 ```bash
-make r <name> [args...]   # 运行/预览（例：make r caesar 13、make r 6/cash、make r movies 5、make r homepage）
+brew install libcs50   # C 依赖库（需已安装 Xcode Command Line Tools）
+uv sync                # 按 .python-version + pyproject.toml + uv.lock 安装 Python 3.15.2 与依赖到 .venv
+```
+
+如需本地跑 `check50` / `style50` / `submit50`，额外安装全局 CLI：
+
+```bash
+uv tool install check50 --with cs50 --with flask-session --with pytz --with requests --with pip
+uv tool install style50
+uv tool install submit50
+```
+
+常用命令（直接运行 `make` 查看帮助）：
+
+```bash
+make r <name> [args...]   # 运行/预览（例：make r caesar 13、make r 6/cash、make r movies 5、make r homepage、make r finance）
 make s <name>             # 运行 style50 风格检查
 make c <name>             # 离线运行 check50（-less/-more 与 6/ 自动映射）
 make c <name> UPDATE=1    # 联网刷新用例库后运行
 make c <name> REMOTE=1    # 上传云端运行（需要 valgrind 时使用）
 make sub <name>           # 提交到 CS50（submit50）
-make clean                # 清理编译产物、.dSYM 与 __pycache__
+make clean                # 清理编译产物、.dSYM、__pycache__ 与 flask_session
 ```
 
 ## 资源
