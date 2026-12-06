@@ -7,4 +7,5 @@ __pycache__/
 *.pyc
 .venv/
 *.db
+flask_session/
 notes/

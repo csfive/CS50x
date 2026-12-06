@@ -28,6 +28,7 @@ C_SRCS     := $(wildcard $(DIR)/*.c)
 PY_SRCS    := $(wildcard $(DIR)/*.py)
 SQL_SRCS   := $(wildcard $(DIR)/*.sql)
 DB_FILE    := $(firstword $(wildcard $(DIR)/*.db))
+FLASK_APP  := $(wildcard $(DIR)/app.py)
 WEB_ENTRY  := $(wildcard $(DIR)/index.html)
 SRC        := $(firstword $(C_SRCS) $(PY_SRCS))
 BIN        := $(basename $(SRC))
@@ -42,7 +43,7 @@ CHECK_MODE = $(if $(REMOTE),,$(if $(UPDATE),--local,--offline))
 
 help:
 	@echo "Usage:"
-	@echo "  make r <name> [args...]   编译/运行（例：make r caesar 13；Week 6 重名加 6/；SQL 题如 make r movies 5）"
+	@echo "  make r <name> [args...]   编译/运行（例：make r caesar 13；Week 6 加 6/；SQL 如 make r movies 5；Flask/Web 可传端口）"
 	@echo "  make s <name>             运行 style50 风格检查"
 	@echo "  make c <name>             离线运行 check50（-less/-more 与 6/ 自动映射）"
 	@echo "  make c <name> UPDATE=1    联网刷新用例库后运行"
@@ -63,6 +64,7 @@ build: b
 
 r: b
 	@if [ -n "$(C_SRCS)" ]; then ./$(BIN)$(if $(RUN_ARGS), $(RUN_ARGS))$(if $(ARGS), $(ARGS)); \
+	elif [ -n "$(FLASK_APP)" ]; then cd $(DIR) && flask --debug run --host 127.0.0.1 --port $(or $(firstword $(RUN_ARGS) $(ARGS)),8000); \
 	elif [ -n "$(PY_SRCS)" ]; then cd $(DIR) && python3 $(notdir $(firstword $(PY_SRCS)))$(if $(RUN_ARGS), $(RUN_ARGS))$(if $(ARGS), $(ARGS)); \
 	elif [ -n "$(DB_FILE)$(SQL_SRCS)" ]; then cd $(DIR) && if [ -n "$(strip $(RUN_ARGS) $(ARGS))" ]; then \
 		f="$(firstword $(RUN_ARGS) $(ARGS))"; \
@@ -99,4 +101,5 @@ submit: sub
 clean:
 	@find . -maxdepth 4 -name '*.c' -exec sh -c 'for f; do rm -f "$${f%.c}"; rm -rf "$${f%.c}.dSYM"; done' _ {} +
 	@find . -maxdepth 4 -type d -name '__pycache__' -exec rm -rf {} +
+	@find . -maxdepth 4 -type d -name 'flask_session' -exec rm -rf {} +
 	@find . -maxdepth 4 -name '*.pyc' -delete

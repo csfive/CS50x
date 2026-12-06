@@ -22,6 +22,27 @@
     "editor.insertSpaces": true,
     "editor.tabSize": 4
   },
+  "[html][css][javascript]": {
+    "editor.defaultFormatter": "esbenp.prettier-vscode",
+    "editor.formatOnSave": true,
+    "editor.insertSpaces": true,
+    "editor.tabSize": 4
+  },
+  "[jinja-html]": {
+    "editor.defaultFormatter": "monosans.djlint",
+    "editor.formatOnSave": true,
+    "editor.insertSpaces": true,
+    "editor.tabSize": 4,
+    "djlint.enableLinting": false
+  },
+  "files.associations": {
+    "**/templates/*.html": "jinja-html"
+  },
+  "emmet.includeLanguages": {
+    "jinja-html": "html"
+  },
+  "prettier.tabWidth": 4,
+  "prettier.printWidth": 100,
   "files.trimTrailingWhitespace": true,
   "files.insertFinalNewline": true
 }

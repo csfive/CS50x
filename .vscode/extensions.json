@@ -4,6 +4,9 @@
     "vadimcn.vscode-lldb",
     "ms-python.python",
     "ms-python.debugpy",
-    "charliermarsh.ruff"
+    "charliermarsh.ruff",
+    "esbenp.prettier-vscode",
+    "samuelcolvin.jinjahtml",
+    "monosans.djlint"
   ]
 }
