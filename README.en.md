@@ -29,7 +29,7 @@ Initial setup after cloning:
 
 ```bash
 brew install libcs50   # C library (requires Xcode Command Line Tools)
-uv sync                # Install Python 3.15.2 and dependencies into .venv from .python-version + pyproject.toml + uv.lock
+uv sync                # Install Python and dependencies into .venv
 ```
 
 Optional global CLI tools for `check50`, `style50`, and `submit50`:
