@@ -80,7 +80,13 @@ document.addEventListener("DOMContentLoaded", () => {
         contactForm.addEventListener("submit", (event) => {
             event.preventDefault();
             const name = document.querySelector("#senderName").value.trim();
-            contactAlert.textContent = `MSG_QUEUED // Thanks, ${name || "visitor"}. Static preview logged locally.`;
+            const message = document.querySelector("#senderMessage").value.trim();
+            if (!name || !message) {
+                contactAlert.textContent = "ERR_EMPTY // Please enter both your name and message.";
+                contactAlert.classList.remove("d-none");
+                return;
+            }
+            contactAlert.textContent = `MSG_QUEUED // Thanks, ${name}. Static preview logged locally.`;
             contactAlert.classList.remove("d-none");
             contactForm.reset();
         });

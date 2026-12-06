@@ -30,7 +30,13 @@ int main(int argc, string argv[])
 
 bool only_digits(string s)
 {
-    for (int i = 0, n = strlen(s); i < n; i++)
+    int n = strlen(s);
+    if (n == 0)
+    {
+        return false;
+    }
+
+    for (int i = 0; i < n; i++)
     {
         if (!isdigit(s[i]))
         {
