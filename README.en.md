@@ -4,8 +4,6 @@
 
 Personal solutions for Harvard [CS50x](https://cs50.harvard.edu/x/), covering both less and more comfortable tracks. Notes live at [CS Five](https://csfive.netlify.app/cs50x/).
 
-My 2022 attempt is archived on the [`2022`](https://github.com/csfive/CS50x/tree/2022) branch.
-
 ## Progress
 
 | Week | Topic | Pset | Code | Status |
