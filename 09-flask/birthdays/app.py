@@ -24,7 +24,7 @@ def after_request(response):
 def index():
     if request.method == "POST":
         # Add the user's entry into the database
-        name = (request.form.get("name") or "").strip()
+        name = request.form.get("name")
         month = request.form.get("month")
         day = request.form.get("day")
 

@@ -69,7 +69,7 @@ def index():
 def buy():
     """Buy shares of stock"""
     if request.method == "POST":
-        symbol = (request.form.get("symbol") or "").strip()
+        symbol = request.form.get("symbol")
         if not symbol:
             return apology("must provide symbol", 400)
 
@@ -164,7 +164,7 @@ def logout():
 def quote():
     """Get stock quote."""
     if request.method == "POST":
-        symbol = (request.form.get("symbol") or "").strip()
+        symbol = request.form.get("symbol")
         if not symbol:
             return apology("must provide symbol", 400)
 
@@ -181,7 +181,7 @@ def quote():
 def register():
     """Register user"""
     if request.method == "POST":
-        username = (request.form.get("username") or "").strip()
+        username = request.form.get("username")
         password = request.form.get("password")
         confirmation = request.form.get("confirmation")
 
@@ -213,7 +213,7 @@ def register():
 def sell():
     """Sell shares of stock"""
     if request.method == "POST":
-        symbol = (request.form.get("symbol") or "").strip()
+        symbol = request.form.get("symbol")
         if not symbol:
             return apology("must select symbol", 400)
         symbol = symbol.upper()
