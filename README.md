@@ -2,7 +2,7 @@
 
 中文 · [English](./README.en.md)
 
-哈佛 [CS50x](https://cs50.harvard.edu/x/) 个人作业代码，less / more 题目全刷，配套笔记见 [CS Five](https://csfive.netlify.app/cs50x/)。
+哈佛 [CS50x](https://cs50.harvard.edu/x/) 个人作业代码，配套笔记见 [CS Five](https://csfive.org/cs50x/)。
 
 ## 进度
 
