@@ -69,7 +69,7 @@ def index():
 def buy():
     """Buy shares of stock"""
     if request.method == "POST":
-        symbol = request.form.get("symbol")
+        symbol = (request.form.get("symbol") or "").strip()
         if not symbol:
             return apology("must provide symbol", 400)
 
@@ -107,7 +107,7 @@ def history():
     """Show history of transactions"""
     transactions = db.execute(
         "SELECT symbol, shares, price, transacted FROM transactions "
-        "WHERE user_id = ? ORDER BY transacted DESC",
+        "WHERE user_id = ? ORDER BY transacted DESC, id DESC",
         session["user_id"],
     )
     return render_template("history.html", transactions=transactions)
@@ -164,7 +164,7 @@ def logout():
 def quote():
     """Get stock quote."""
     if request.method == "POST":
-        symbol = request.form.get("symbol")
+        symbol = (request.form.get("symbol") or "").strip()
         if not symbol:
             return apology("must provide symbol", 400)
 
@@ -181,7 +181,7 @@ def quote():
 def register():
     """Register user"""
     if request.method == "POST":
-        username = request.form.get("username")
+        username = (request.form.get("username") or "").strip()
         password = request.form.get("password")
         confirmation = request.form.get("confirmation")
 
@@ -213,7 +213,7 @@ def register():
 def sell():
     """Sell shares of stock"""
     if request.method == "POST":
-        symbol = request.form.get("symbol")
+        symbol = (request.form.get("symbol") or "").strip()
         if not symbol:
             return apology("must select symbol", 400)
         symbol = symbol.upper()
@@ -223,7 +223,7 @@ def sell():
             session["user_id"],
             symbol,
         )
-        owned = rows[0]["shares"] if rows and rows[0]["shares"] is not None else 0
+        owned = rows[0]["shares"] or 0
         if owned <= 0:
             return apology("stock not owned", 400)
 

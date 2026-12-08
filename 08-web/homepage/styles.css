@@ -10,7 +10,7 @@
     --nav-bg: rgba(255, 255, 255, 0.86);
 }
 
-[data-theme="dark"] {
+[data-bs-theme="dark"] {
     --bg: #080808;
     --surface: #101010;
     --fg: #fafafa;
@@ -45,6 +45,15 @@ main {
     font-family: "Instrument Serif", Georgia, serif;
     font-style: italic;
     font-weight: 400;
+}
+
+.muted-text,
+.editorial-table td.muted-text {
+    color: var(--muted);
+}
+
+.border-line {
+    border-color: var(--line) !important;
 }
 
 .site-nav {

@@ -37,10 +37,10 @@
                 <div class="col-12 col-md-5">
                     <p class="hero-kicker mb-2">04 / CONTACT</p>
                     <h1 class="h2 fw-semibold mb-3" style="letter-spacing: -0.03em;">Send a <span class="serif-italic fs-1">Note</span></h1>
-                    <p class="small mb-4" style="color: var(--muted);">
+                    <p class="small mb-4 muted-text">
                         Static form handled client-side in JavaScript. Use it to test validation and confirmation feedback.
                     </p>
-                    <div class="border-top pt-3 mono small" style="border-color: var(--line) !important; color: var(--muted);">
+                    <div class="border-top border-line pt-3 mono small muted-text">
                         GITHUB // CSFIVE<br>
                         TRACK // CS50X 2026
                     </div>
@@ -49,13 +49,13 @@
                 <div class="col-12 col-md-7">
                     <div id="contactAlert" class="p-3 mb-3 mono-alert d-none" role="alert"></div>
 
-                    <form id="contactForm" class="p-4 border" style="border-color: var(--line) !important;">
+                    <form id="contactForm" class="p-4 border border-line">
                         <div class="mb-3">
-                            <label for="senderName" class="form-label mono small" style="color: var(--muted);">NAME</label>
+                            <label for="senderName" class="form-label mono small muted-text">NAME</label>
                             <input id="senderName" type="text" class="form-control mono-input" placeholder="Your name" required>
                         </div>
                         <div class="mb-4">
-                            <label for="senderMessage" class="form-label mono small" style="color: var(--muted);">MESSAGE</label>
+                            <label for="senderMessage" class="form-label mono small muted-text">MESSAGE</label>
                             <textarea id="senderMessage" class="form-control mono-input" rows="4" placeholder="What are you building?" required></textarea>
                         </div>
                         <button type="submit" class="btn-mono-solid">SEND MESSAGE &rarr;</button>

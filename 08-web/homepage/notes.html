@@ -46,28 +46,28 @@
                     <span class="cell-index mb-3">NOTE 01 / RECURSION</span>
                     <div>
                         <h2 class="h5 fw-semibold mb-2">Call Stack Unwinding</h2>
-                        <p class="small mb-0" style="color: var(--muted);">Every recursive call allocates an independent stack frame; base cases stop growth and unwind cleanly.</p>
+                        <p class="small mb-0 muted-text">Every recursive call allocates an independent stack frame; base cases stop growth and unwind cleanly.</p>
                     </div>
                 </article>
                 <article class="col-12 col-md-6 swiss-cell note-item">
                     <span class="cell-index mb-3">NOTE 02 / MEMORY</span>
                     <div>
                         <h2 class="h5 fw-semibold mb-2">Heap Ownership &amp; ASan</h2>
-                        <p class="small mb-0" style="color: var(--muted);">Save <code>ptr-&gt;next</code> before <code>free(ptr)</code> to eliminate use-after-free bugs in linked structures.</p>
+                        <p class="small mb-0 muted-text">Save <code>ptr-&gt;next</code> before <code>free(ptr)</code> to eliminate use-after-free bugs in linked structures.</p>
                     </div>
                 </article>
                 <article class="col-12 col-md-6 swiss-cell note-item">
                     <span class="cell-index mb-3">NOTE 03 / PYTHON</span>
                     <div>
                         <h2 class="h5 fw-semibold mb-2">Floating Point &amp; Comprehensions</h2>
-                        <p class="small mb-0" style="color: var(--muted);">Round dollar inputs before integer math with <code>round(dollars * 100)</code> and prefer generator expressions.</p>
+                        <p class="small mb-0 muted-text">Round dollar inputs before integer math with <code>round(dollars * 100)</code> and prefer generator expressions.</p>
                     </div>
                 </article>
                 <article class="col-12 col-md-6 swiss-cell note-item">
                     <span class="cell-index mb-3">NOTE 04 / SQLITE</span>
                     <div>
                         <h2 class="h5 fw-semibold mb-2">Subqueries vs. Unindexed Joins</h2>
-                        <p class="small mb-0" style="color: var(--muted);">On unindexed junction tables like IMDb's <code>stars</code>, nested scalar subqueries can run 20x faster.</p>
+                        <p class="small mb-0 muted-text">On unindexed junction tables like IMDb's <code>stars</code>, nested scalar subqueries can run 20x faster.</p>
                     </div>
                 </article>
             </div>

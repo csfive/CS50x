@@ -4,13 +4,11 @@ document.addEventListener("DOMContentLoaded", () => {
 
     function applyTheme(theme) {
         if (theme === "dark") {
-            root.setAttribute("data-theme", "dark");
             root.setAttribute("data-bs-theme", "dark");
             if (toggleBtn) {
                 toggleBtn.textContent = "LIGHT";
             }
         } else {
-            root.removeAttribute("data-theme");
             root.removeAttribute("data-bs-theme");
             if (toggleBtn) {
                 toggleBtn.textContent = "DARK";
@@ -18,14 +16,13 @@ document.addEventListener("DOMContentLoaded", () => {
         }
     }
 
-    const preset = root.dataset.theme;
     const saved = localStorage.getItem("csfive-theme");
     const systemDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
-    applyTheme(preset || saved || (systemDark ? "dark" : "light"));
+    applyTheme(saved || (systemDark ? "dark" : "light"));
 
     if (toggleBtn) {
         toggleBtn.addEventListener("click", () => {
-            const nextTheme = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
+            const nextTheme = root.getAttribute("data-bs-theme") === "dark" ? "light" : "dark";
             localStorage.setItem("csfive-theme", nextTheme);
             applyTheme(nextTheme);
         });
